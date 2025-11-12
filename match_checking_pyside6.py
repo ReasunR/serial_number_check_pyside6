@@ -108,8 +108,8 @@ class ImageProcessingThread(QThread):
             self.progress.emit("-" * 60)
             try:
                 # Ensure image array is contiguous and uint8 to avoid segfaults in pylibdmtx
-                image = np.ascontiguousarray(image, dtype=np.uint8)
-                decoded_objects = decode(image)
+                # image = np.ascontiguousarray(image, dtype=np.uint8)
+                decoded_objects = decode(pil_image)
 
                 if decoded_objects:
                     self.progress.emit("✓ Data Matrix code(s) detected:")
